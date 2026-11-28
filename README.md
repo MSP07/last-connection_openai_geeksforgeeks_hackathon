@@ -22,3 +22,7 @@ The initial app values use the MBTA static GTFS snapshot for service day 2026-11
 Source: https://cdn.mbta.com/MBTA_GTFS.zip  
 Snapshot SHA-256: 10b653ec53ade63049ec8606451edc4a864c2216a8e3f76fc5c59d907909faf2  
 The source URL rotates. These values describe the cited snapshot, not live operations. The prototype evaluates one interchange and direction, with departures supplied by the user.
+
+## Next.js interactive presentation
+
+Run npm install, then npm run dev and open the local address printed by Next.js. The presentation links to the full workspace. Run npm run build to create a standalone static site for a web server.
