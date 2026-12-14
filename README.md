@@ -1,28 +1,26 @@
 # Last Connection
 
-Detect lost last transfers between two scheduled services.
+Last Connection shows whether a timetable edit would strand someone making the final transfer of the night. It compares the current and proposed departures against an arrival time and a walk between platforms.
 
-## Run
+## Run the offline release
 
-Open `index.html` locally in Chrome or Edge. Run `node --test` with Node 22 or newer. The demo requires no package installation.
+1. Download or clone this branch and extract the entire folder.
+2. Open `present.html` in Chrome or Edge for the interactive railway presentation. Use `index.html` to work directly with the timetable. Both run without dependencies or a server.
+3. Leave the starting values in place. The Red Line arrives at `25:33` and the assumed four-minute walk makes the passenger ready at `25:37`. The historical Orange Line departure at `25:40` is reachable with three minutes to spare. The simulated `25:35` departure misses the transfer by two minutes.
+4. Change the proposed departure to `25:37` and see the transfer restored at the exact cutoff. Try a second proposed departure or a longer walk to compare alternatives.
 
-## Try it
+## Verify and develop
 
-Edit the outgoing departures or the transfer time. A nonnegative margin makes a departure reachable. A connection is lost only when at least one old departure was reachable and every proposed departure is too early. Times after midnight use the previous service day's 24-hour-plus notation. The four-minute platform change is a planning assumption.
+Run `npm test` with Node.js 22 or newer. Tests cover the transfer cutoff, a later reachable departure, service-day filtering, after-midnight times, and the offline walkthrough. The offline tests use only Node.js built-ins. GitHub Actions reruns the checks on pushes and pull requests.
 
-## Workshop history
+The optional Next.js presentation uses `npm install` and `npm run dev`. Run `npm run build` to produce a static export. The Next.js presentation links to the same calculator logic in `public/`.
 
-This is a new prototype. The main branch contains the starting scaffold. The open implementation PR contains the runnable app. The baseline test checks the scaffold, then behavior tests describe the new capability. See [architecture](docs/architecture.svg).
+## Data and scope
 
+The historical values come from the [MBTA static GTFS feed](https://cdn.mbta.com/MBTA_GTFS.zip) for service day 2026-11-20 at Downtown Crossing. Red Line trip 81003011 arrives at stop 70077 at `25:33`. Orange Line trip 77822137 leaves stop 70021 toward Oak Grove at `25:40`. The retrieved snapshot SHA-256 was `10b653ec53ade63049ec8606451edc4a864c2216a8e3f76fc5c59d907909faf2`. The public download is updated periodically.
 
-## Schedule evidence
+Time is measured from the service day. For example, `25:33` is 1:33 a.m. the following calendar day. The four-minute walk is an adjustable planning assumption. The proposed departure is simulated. The prototype evaluates one interchange and one direction using the departures supplied in the demo.
 
-The initial app values use the MBTA static GTFS snapshot for service day 2026-11-20 at Downtown Crossing. Red trip 81003011 arrives at stop 70077 at 25:33. Orange trip 77822137 departs stop 70021 toward Oak Grove at 25:40. Times are relative to the service day. The four-minute change is a user-adjustable assumption. A proposed departure of 25:35 is simulated. Move it to 25:37 to restore feasibility with zero margin.
+## Project history
 
-Source: https://cdn.mbta.com/MBTA_GTFS.zip  
-Snapshot SHA-256: 10b653ec53ade63049ec8606451edc4a864c2216a8e3f76fc5c59d907909faf2  
-The source URL rotates. These values describe the cited snapshot, not live operations. The prototype evaluates one interchange and direction, with departures supplied by the user.
-
-## Next.js interactive presentation
-
-Run npm install, then npm run dev and open the local address printed by Next.js. The presentation links to the full workspace. Run npm run build to create a standalone static site for a web server.
+See the [implementation pull request](https://github.com/MSP07/last-connection_openai_geeksforgeeks_hackathon/pull/2), [architecture diagram](docs/architecture.svg), and [Codex instructions](AGENTS.md). The project began with a README-only scaffold on 28 November 2026. The implementation and verification history are on this branch.
