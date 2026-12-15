@@ -2,6 +2,8 @@
 
 Last Connection shows whether a timetable edit would strand someone making the final transfer of the night. It compares the current and proposed departures against an arrival time and a walk between platforms.
 
+V2 can read a static GTFS ZIP locally in the browser. Use the station picker and service date to compare a different pair of route directions. The original scenario is still the default. See the [v1 and v2 report](docs/v1-v2-report.md).
+
 ## Run the offline release
 
 1. Download or clone this branch and extract the entire folder.
@@ -9,11 +11,20 @@ Last Connection shows whether a timetable edit would strand someone making the f
 3. Leave the starting values in place. The Red Line arrives at `25:33` and the assumed four-minute walk makes the passenger ready at `25:37`. The historical Orange Line departure at `25:40` is reachable with three minutes to spare. The simulated `25:35` departure misses the transfer by two minutes.
 4. Change the proposed departure to `25:37` and see the transfer restored at the exact cutoff. Try a second proposed departure or a longer walk to compare alternatives.
 
+## Import a static GTFS feed
+
+1. Choose **Load sample feed** or choose your own GTFS ZIP in the calculator. Use a current Chrome or Edge browser for ZIP import.
+2. Search for a station or stop, select a service date, then choose an arrival route and a departure route.
+3. Set the platform walk in the calculator. Choose **Load selected transfer** to populate the scheduled baseline with the latest arrival that can make the last departure. If the walk makes every option impossible, the latest arrival is loaded for inspection.
+4. Edit **Proposed departures** or choose **Move last departure 5 minutes earlier**. Use **Reset MBTA example** to restore the default inputs.
+
+Files stay in the browser. V2 supports stored and deflated single-part ZIPs up to 96 MiB and individual GTFS tables up to 160 MiB. It supports scheduled times, grouped platforms, calendar exceptions and second-level precision. It omits frequency-based trips and nonregular pickups and drop-offs. The calculator uses your platform walk and does not apply `transfers.txt` rules or realtime updates.
+
 ## Verify and develop
 
-Run `npm test` with Node.js 22 or newer. Tests cover the transfer cutoff, a later reachable departure, service-day filtering, after-midnight times, and the offline walkthrough. The offline tests use only Node.js built-ins. GitHub Actions reruns the checks on pushes and pull requests.
+Run `npm test` with Node.js 22 LTS or newer. Tests cover the original example, GTFS ZIP parsing, station grouping, dated service, exact transfer cutoffs and the offline walkthrough. The offline tests use only Node.js built-ins. GitHub Actions reruns the checks on pushes and pull requests.
 
-The optional Next.js presentation uses `npm install` and `npm run dev`. Run `npm run build` to produce a static export. The Next.js presentation links to the same calculator logic in `public/`.
+The optional Next.js presentation uses `npm ci` and `npm run dev`. Run `npm run build` to produce a static export. The presentation is at `/`, and `/workspace.html` has the same calculator and GTFS controls as the offline entry point.
 
 ## Data and scope
 
