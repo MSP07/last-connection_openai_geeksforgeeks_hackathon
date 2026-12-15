@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check core.js && node --check app.js
+      - run: node --check core.js && node --check app.js && node --check gtfs.js && node --check gtfs-ui.js
